@@ -1,0 +1,12 @@
+# Development image. The code and node_modules come from the shared folder.
+FROM node:22.22.2-slim
+
+# This account already exists in the image, with uid 1000 like the developer's account on the host
+USER node
+WORKDIR /app
+
+EXPOSE 5173
+
+# npm install only does real work when package.json has changed.
+# 0.0.0.0 accepts connections coming from outside the container.
+CMD ["sh", "-c", "npm install && exec node_modules/.bin/vite --host 0.0.0.0"]

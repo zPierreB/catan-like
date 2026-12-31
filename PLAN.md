@@ -60,19 +60,19 @@ Une notion Docker à la fois, expliquée avant d'être utilisée.
 
 #### 1a. Installer Docker
 
-- [ ] Installer Docker Engine et Compose : Claude donne les commandes, Pierre les lance (droits administrateur)
-- [ ] Lancer `docker run hello-world` et comprendre ce qui s'est passé
+- [x] Installer Docker Engine et Compose : Claude donne les commandes, Pierre les lance (droits administrateur)
+- [x] Lancer `docker run hello-world` et comprendre ce qui s'est passé
 
 #### 1b. Un premier service dans un conteneur
 
-- [ ] `Dockerfile.dev` pour `parties_api`. Le `Dockerfile` existant est prévu pour la production, on n'y touche pas
-- [ ] Code monté en volume, pour qu'une modification soit prise en compte sans reconstruire l'image
-- [ ] Conteneur lancé avec l'utilisateur 1000, pour que les fichiers créés appartiennent à Pierre
+- [x] `Dockerfile.dev` pour `parties_api`. Le `Dockerfile` existant est prévu pour la production, on n'y touche pas
+- [x] Code monté en volume, pour qu'une modification soit prise en compte sans reconstruire l'image
+- [x] Conteneur lancé avec l'utilisateur 1000, pour que les fichiers créés appartiennent à Pierre
 
 #### 1c. Les trois briques ensemble
 
 - [x] Créer `front` (Vite, React, TypeScript, ESLint, Vitest)
-- [ ] `compose.yaml` à la racine : `parties-api`, puis `classement-service`, puis `front`. Tirets et non tirets bas, car ces noms servent de noms d'hôte
+- [x] `compose.yaml` à la racine : `parties-api`, puis `classement-service`, puis `front`. Tirets et non tirets bas, car ces noms servent de noms d'hôte
 - [ ] Proxy Vite vers les deux services, donc une seule adresse pour le navigateur et pas de CORS
 
 #### 1d. Qualité
@@ -161,4 +161,4 @@ Un 7 ne produit rien et n'a pas d'autre effet jusqu'à l'étape 6.
 - Bots
 - Extension 5-6 joueurs
 - Classement Elo
-- Mise en ligne
+- Mise en ligne. Corriger avant les deux `Dockerfile` de production : il y manque `libssl-dev`, donc `bundle install` échoue sur la gem `openssl`
