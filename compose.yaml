@@ -1,0 +1,27 @@
+services:
+  parties-api:
+    build:
+      context: ./parties_api
+      dockerfile: Dockerfile.dev
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./parties_api:/app
+
+  classement-service:
+    build:
+      context: ./classement_service
+      dockerfile: Dockerfile.dev
+    ports:
+      - "3001:3000"
+    volumes:
+      - ./classement_service:/app
+
+  front:
+    build:
+      context: ./front
+      dockerfile: Dockerfile.dev
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./front:/app
