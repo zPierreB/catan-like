@@ -71,7 +71,7 @@ Une notion Docker à la fois, expliquée avant d'être utilisée.
 
 #### 1c. Les trois briques ensemble
 
-- [ ] Créer `front` (Vite, React, TypeScript, ESLint, Vitest)
+- [x] Créer `front` (Vite, React, TypeScript, ESLint, Vitest)
 - [ ] `compose.yaml` à la racine : `parties-api`, puis `classement-service`, puis `front`. Tirets et non tirets bas, car ces noms servent de noms d'hôte
 - [ ] Proxy Vite vers les deux services, donc une seule adresse pour le navigateur et pas de CORS
 
