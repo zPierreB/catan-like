@@ -73,7 +73,7 @@ Une notion Docker à la fois, expliquée avant d'être utilisée.
 
 - [x] Créer `front` (Vite, React, TypeScript, ESLint, Vitest)
 - [x] `compose.yaml` à la racine : `parties-api`, puis `classement-service`, puis `front`. Tirets et non tirets bas, car ces noms servent de noms d'hôte
-- [ ] Proxy Vite vers les deux services, donc une seule adresse pour le navigateur et pas de CORS
+- [x] Proxy Vite vers les deux services, donc une seule adresse pour le navigateur et pas de CORS
 
 #### 1d. Qualité
 
@@ -86,7 +86,7 @@ Une notion Docker à la fois, expliquée avant d'être utilisée.
 ### 2. Plateau
 - [ ] Topologie : hexagones, sommets, arêtes et leurs voisinages
 - [ ] Génération aléatoire des terrains, jetons et ports, sans 6 et 8 adjacents
-- [ ] `POST /api/games` et `GET /api/games/:id`
+- [ ] `POST /games` et `GET /games/:id` dans `parties_api`, appelés par le front sous `/api/parties`
 - [ ] Affichage SVG : terrains, jetons, ports, voleur
 
 **Terminé quand** les tests confirment 19 hexagones, 54 sommets, 72 arêtes et 9 ports, et que le plateau s'affiche.
@@ -154,6 +154,7 @@ Un 7 ne produit rien et n'a pas d'autre effet jusqu'à l'étape 6.
 | 2026-12-31 | Règles sur le serveur seul | Écrites une seule fois, triche très difficile ; l'aller-retour réseau gêne peu au tour par tour |
 | 2026-12-31 | Front avec Vite | Simple, indépendant des services Rails, convient aussi à la 3D |
 | 2026-12-31 | Docker Compose pour le développement | Apprendre Docker avec ce projet |
+| 2027-01-01 | Une seule adresse une fois en ligne, comme en développement | Pas de CORS, cookies simples. Un serveur d'entrée (Nginx ou Caddy) remplacera le proxy de Vite |
 
 ## Plus tard
 
