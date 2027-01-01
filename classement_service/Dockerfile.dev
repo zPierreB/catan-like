@@ -1,9 +1,9 @@
 # Development image. The production image is described in Dockerfile.
-FROM ruby:3.4.11-slim
+FROM ruby:3.4.13-slim
 
-# Tools needed to compile some gems, and libvips for image_processing
+# Tools needed to compile some gems
 RUN apt-get update -qq && \
-    apt-get install --no-install-recommends -y build-essential git libssl-dev libvips libyaml-dev pkg-config && \
+    apt-get install --no-install-recommends -y build-essential git libssl-dev libyaml-dev pkg-config && \
     rm -rf /var/lib/apt/lists/*
 
 # Run as uid 1000 rather than root, to match the developer's account on the host

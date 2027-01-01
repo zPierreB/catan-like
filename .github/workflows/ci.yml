@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  # Runs once per app in the list, at the same time
+  rails:
+    name: ${{ matrix.app }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [parties_api, classement_service]
+    defaults:
+      run:
+        working-directory: ${{ matrix.app }}
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v7
+
+      - name: Set up Ruby and install the gems
+        uses: ruby/setup-ruby@v1
+        with:
+          working-directory: ${{ matrix.app }}
+          bundler-cache: true
+
+      - name: Check the code style
+        run: bin/rubocop -f github
+
+      - name: Look for security issues in the code
+        run: bin/brakeman --no-pager
+
+      - name: Look for known vulnerabilities in the gems
+        run: bin/bundler-audit
+
+      - name: Run the tests
+        run: bin/rails db:test:prepare test
+        env:
+          RAILS_ENV: test
+
+  front:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: front
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: front/package-lock.json
+
+      - name: Install the packages
+        run: npm ci
+
+      - name: Check the code style
+        run: npm run lint
+
+      - name: Run the tests
+        run: npm test
+
+      - name: Check the types and build
+        run: npm run build
