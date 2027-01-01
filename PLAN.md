@@ -40,6 +40,7 @@ Jeu en ligne à 3 ou 4 joueurs, règles de base complètes, interface en frança
 |---|---|---|
 | Comment dessiner le plateau ? | SVG, Canvas, HTML et CSS | Étape 2 |
 | Comment repérer hexagones, sommets et arêtes ? | Coordonnées axiales, identifiants numérotés, grille décalée | Étape 2 |
+| Comment charger les données dans le front ? | `useEffect` et `fetch`, `use` et `Suspense`, TanStack Query | Étape 2 |
 | Comment structurer le moteur ? | Ruby pur, modèles Active Record | Étape 3 |
 | Comment enregistrer une partie ? | État JSON et journal, tables relationnelles, événements seuls | Étape 4 |
 | Comment prévenir les autres joueurs ? | Action Cable, SSE, interrogation régulière | Étape 5 |
@@ -77,9 +78,9 @@ Une notion Docker à la fois, expliquée avant d'être utilisée.
 
 #### 1d. Qualité
 
-- [ ] CI unique dans `.github/workflows/ci.yml` : une matrice pour les deux apps Rails, un job pour le front
-- [ ] `dependabot.yml` à la racine, puis suppression des `.github` des sous-dossiers, que GitHub ignore
-- [ ] README : installation, lancement et commandes Docker utiles
+- [x] CI unique dans `.github/workflows/ci.yml` : une matrice pour les deux apps Rails, un job pour le front
+- [x] `dependabot.yml` à la racine, puis suppression des `.github` des sous-dossiers, que GitHub ignore
+- [x] README : installation, lancement et commandes Docker utiles
 
 **Terminé quand** `docker compose up` lance les trois briques, que la page d'accueil affiche l'état des deux services, qu'une modification de code apparaît sans reconstruire d'image et que la CI est verte.
 
@@ -155,6 +156,8 @@ Un 7 ne produit rien et n'a pas d'autre effet jusqu'à l'étape 6.
 | 2026-12-31 | Front avec Vite | Simple, indépendant des services Rails, convient aussi à la 3D |
 | 2026-12-31 | Docker Compose pour le développement | Apprendre Docker avec ce projet |
 | 2027-01-01 | Une seule adresse une fois en ligne, comme en développement | Pas de CORS, cookies simples. Un serveur d'entrée (Nginx ou Caddy) remplacera le proxy de Vite |
+| 2027-01-01 | Front en TypeScript, avec des types simples | Erreurs signalées dès l'écriture, code plus facile à relire |
+| 2027-01-01 | Tests du front à côté des fichiers testés | On voit d'un coup d'œil ce qui n'est pas testé |
 
 ## Plus tard
 

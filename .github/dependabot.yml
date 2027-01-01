@@ -1,0 +1,32 @@
+# Once a week, minor and patch updates are grouped into one pull request per entry.
+# Major updates get their own, because they can break things.
+# Ruby and Node are upgraded by hand: their version is also set in mise.toml,
+# .ruby-version, the Dockerfiles and the CI.
+version: 2
+updates:
+  - package-ecosystem: bundler
+    directories:
+      - /parties_api
+      - /classement_service
+    schedule:
+      interval: weekly
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /front
+    schedule:
+      interval: weekly
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # Its major version follows the Node version
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
