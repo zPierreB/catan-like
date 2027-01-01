@@ -1,6 +1,6 @@
 # Plan du Catan 2D
 
-**Étape en cours :** 1. Socle
+**Étape en cours :** 2. Plateau
 
 ## Comment utiliser ce plan
 
@@ -38,8 +38,6 @@ Jeu en ligne à 3 ou 4 joueurs, règles de base complètes, interface en frança
 
 | Question | Options | À trancher avant |
 |---|---|---|
-| Comment dessiner le plateau ? | SVG, Canvas, HTML et CSS | Étape 2 |
-| Comment repérer hexagones, sommets et arêtes ? | Coordonnées axiales, identifiants numérotés, grille décalée | Étape 2 |
 | Comment charger les données dans le front ? | `useEffect` et `fetch`, `use` et `Suspense`, TanStack Query | Étape 2 |
 | Comment structurer le moteur ? | Ruby pur, modèles Active Record | Étape 3 |
 | Comment enregistrer une partie ? | État JSON et journal, tables relationnelles, événements seuls | Étape 4 |
@@ -85,7 +83,20 @@ Une notion Docker à la fois, expliquée avant d'être utilisée.
 **Terminé quand** `docker compose up` lance les trois briques, que la page d'accueil affiche l'état des deux services, qu'une modification de code apparaît sans reconstruire d'image et que la CI est verte.
 
 ### 2. Plateau
-- [ ] Topologie : hexagones, sommets, arêtes et leurs voisinages
+
+**Style retenu**
+
+- Plateau vu de biais, dessiné en SVG. Le relief est un dessin, pas de la vraie 3D
+- Chaque forme a un côté clair, un côté foncé et une ombre douce au sol, sans contour
+- Environ cinq dessins par case : sapins, gros épis, moutons, carrière avec tas de briques, montagnes, désert avec cactus
+- Joueurs en rouge, bleu, blanc et orange. Colonie : une maison. Ville : un petit château
+- Routes d'un coin à l'autre. Celles d'un même joueur se rejoignent, celles de deux joueurs laissent un petit espace
+- Ports : des bateaux dont la voile reprend le dessin de la case
+- Tout se dessine du fond vers l'avant, et deux faces voisines se chevauchent un peu pour ne pas laisser de trait entre elles
+
+**Tâches**
+
+- [x] Topologie : hexagones, sommets, arêtes et leurs voisinages
 - [ ] Génération aléatoire des terrains, jetons et ports, sans 6 et 8 adjacents
 - [ ] `POST /games` et `GET /games/:id` dans `parties_api`, appelés par le front sous `/api/parties`
 - [ ] Affichage SVG : terrains, jetons, ports, voleur
@@ -158,6 +169,10 @@ Un 7 ne produit rien et n'a pas d'autre effet jusqu'à l'étape 6.
 | 2027-01-01 | Une seule adresse une fois en ligne, comme en développement | Pas de CORS, cookies simples. Un serveur d'entrée (Nginx ou Caddy) remplacera le proxy de Vite |
 | 2027-01-01 | Front en TypeScript, avec des types simples | Erreurs signalées dès l'écriture, code plus facile à relire |
 | 2027-01-01 | Tests du front à côté des fichiers testés | On voit d'un coup d'œil ce qui n'est pas testé |
+| 2027-01-01 | Plateau en SVG, avec un relief dessiné | Net à toutes les tailles, chaque case, coin et bord est cliquable, pas de bibliothèque 3D. La vraie 3D reste dans « Plus tard » |
+| 2027-01-01 | Un seul style pour les cases, les pièces et les ports, sans contour | Tout va ensemble, et les pièces se voient grâce à leur couleur et à leur volume |
+| 2027-01-01 | Orange comme quatrième couleur | Choisi face au violet |
+| 2027-01-01 | Cases, coins et bords repérés par des numéros, dans l'ordre de lecture | Un seul nom par endroit, même pour un coin partagé par trois cases. La liste des voisins est calculée au chargement à partir de la forme 3, 4, 5, 4, 3 |
 
 ## Plus tard
 
