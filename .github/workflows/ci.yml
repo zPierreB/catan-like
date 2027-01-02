@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+# The rule protecting main on GitHub requires these checks by name:
+# parties_api, classement_service and front.
+# When you add, rename or remove one, update the rule too (Settings > Rules > Rulesets).
+# Otherwise GitHub waits forever for a check that no longer exists.
 jobs:
   # Runs once per app in the list, at the same time
   rails:
